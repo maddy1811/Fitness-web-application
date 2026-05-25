@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Titan Gym Members</title>
+
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<section class="section">
+
+    <h1 class="section-title">
+        Titan Gym Members
+    </h1>
+
+    <div style="margin-bottom:30px; text-align:center;">
+
+        <a href="/logout" class="btn">
+            Logout
+        </a>
+
+    </div>
+
+    <div class="stats-container">
+
+        <div class="stat-box">
+            <h1><%= totalMembers %></h1>
+            <p>Total Members</p>
+        </div>
+
+        <div class="stat-box">
+            <h1><%= premiumMembers %></h1>
+            <p>Premium Members</p>
+        </div>
+
+        <div class="stat-box">
+            <h1><%= basicMembers %></h1>
+            <p>Basic Members</p>
+        </div>
+
+        <div class="stat-box">
+            <h1><%= eliteMembers %></h1>
+            <p>Elite Members</p>
+        </div>
+
+    </div>
+
+    <br><br>
+
+    <div class="cards">
+
+        <% members.forEach(member => { %>
+
+            <div class="card">
+
+                <h2><%= member.name %></h2>
+
+                <br>
+
+                <p>
+                    <b>Email:</b>
+                    <%= member.email %>
+                </p>
+
+                <br>
+
+                <p>
+                    <b>Plan:</b>
+                    <%= member.plan %>
+                </p>
+
+                <br><br>
+
+                <a href="/delete/<%= member._id %>" class="btn">
+                    Delete Member
+                </a>
+
+            </div>
+
+        <% }) %>
+
+    </div>
+
+</section>
+
+</body>
+</html>

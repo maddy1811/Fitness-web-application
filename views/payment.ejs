@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        Payment - Titan Gym
+    </title>
+
+    <link rel="stylesheet" href="/style.css">
+
+</head>
+
+<body>
+
+<section class="section">
+
+    <h1 class="section-title">
+        Complete Your Payment
+    </h1>
+
+    <div class="payment-container">
+
+        <div class="payment-card">
+
+            <h2>
+                <%= plan.toUpperCase() %> PLAN
+            </h2>
+
+            <h1 class="price">
+                ₹<%= price %>
+            </h1>
+
+            <p class="payment-text">
+
+                Scan the QR code below using
+                PhonePe, Google Pay, or Paytm.
+
+            </p>
+
+            <form
+                action="/payment-success"
+                method="POST"
+                enctype="multipart/form-data"
+            >
+
+                <img
+                    src="/qr.jpeg"
+                    alt="Payment QR"
+                    class="qr-image"
+                >
+
+                <br><br>
+
+                <h3>
+                    Upload Payment Screenshot
+                </h3>
+
+                <br>
+
+                <input
+                    type="file"
+                    name="paymentProof"
+                    required
+                >
+
+                <br><br>
+
+                <button class="btn">
+
+                    Submit Payment
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+
+</body>
+
+</html>
